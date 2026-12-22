@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracealyzer 4 Essentials &amp; Interactive Cookbook</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Header & Search Controls -->
+    <header class="card header-card">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">Offline Standalone Beginner Guide &amp; API Cookbook</div>
+          <h1 class="title">
+            <span class="count" id="totalCount">102</span> Tracealyzer 4 Essentials
+          </h1>
+        </div>
+        <div class="nav-actions no-print">
+          <button data-tab="poster" class="btn tab-btn active">Essentials &amp; Search</button>
+          <button data-tab="recipes" class="btn tab-btn">Beginner Recipes (8)</button>
+          <button data-tab="decoder" class="btn tab-btn">Colors &amp; Shortcuts</button>
+          <button id="themeToggle" class="btn" type="button" title="Toggle Light/Dark theme">Theme</button>
+        </div>
+      </div>
+
+      <div id="posterControls" class="no-print">
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <input
+              id="searchInput"
+              class="search-input"
+              type="text"
+              placeholder="Search any API, macro, view, or scenario (e.g. xTracePrintF, mutex, RTT, Heap, ISR, TQL)..."
+              autocomplete="off"
+            />
+            <button id="clearSearch" class="clear-btn hidden" type="button">Clear</button>
+          </div>
+          <div class="cat-pills">
+            <button data-cat="all" class="btn btn-sm cat-pill active" type="button">All</button>
+            <button data-cat="target" class="btn btn-sm cat-pill" type="button">Target &amp; C API</button>
+            <button data-cat="views" class="btn btn-sm cat-pill" type="button">Host Views</button>
+            <button data-cat="tools" class="btn btn-sm cat-pill" type="button">Tools &amp; TQL</button>
+          </div>
+        </div>
+        <div class="search-meta">
+          <span id="searchStatus">Click any item below to view its real-world example &amp; full implementation, or type to search across all code &amp; scenarios.</span>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="autoExpandSearch" type="checkbox" checked />
+            <span>Show full implementations directly in search results</span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Selected Item Full Implementation Inspector -->
+    <section id="inspectorBox" class="card inspector-card hidden"></section>
+
+    <!-- Live Search Implementation Results (shown while searching when autoExpandSearch is on) -->
+    <section id="searchResultsList" class="search-results-list hidden"></section>
+
+    <!-- TAB 1: Two-Column Essentials Poster -->
+    <main id="tab-poster" class="card poster-card">
+      <div id="posterGrid" class="poster-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        No Tracealyzer items match your search. Try searching e.g. <code>xTracePrintF</code>, <code>ISR</code>, <code>Heap</code>, <code>Mutex</code>, or <code>RTT</code>.
+      </div>
+    </main>
+
+    <!-- TAB 2: Beginner Recipes -->
+    <section id="tab-recipes" class="recipes-grid hidden"></section>
+
+    <!-- TAB 3: Colors & Shortcuts Decoder -->
+    <section id="tab-decoder" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="decoder-grid">
+        <div class="card decoder-card">
+          <h2>Trace View Event Label Colors</h2>
+          <div id="colorLegend"></div>
+        </div>
+        <div class="card decoder-card">
+          <h2>Essential Keyboard &amp; Mouse Controls</h2>
+          <div id="shortcutList"></div>
+        </div>
+      </div>
+      <div class="card decoder-card">
+        <h2>Trace View Presets &amp; Time Formats</h2>
+        <div id="presetGrid" class="preset-grid"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

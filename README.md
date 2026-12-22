@@ -1,6 +1,6 @@
 # Tracealyzer 4 Essentials & Interactive Cookbook
 
-A 100% offline, self-contained reference & beginner cookbook for **Percepio Tracealyzer 4** and **TraceRecorder (v4.12.0)**.
+A self-contained reference & beginner cookbook for **Percepio Tracealyzer 4** and **TraceRecorder (v4.12.0)**.
 
 ## Files in This Folder
 
